@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StudyMate | Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">✦ AI StudyMate</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="nav-btn">
+            Get Started →
+        </a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <span class="tag">✧ YOUR PERSONAL AI LEARNING PARTNER</span>
+
+            <h1>Learn Smarter.<br>
+                <span>Achieve More.</span>
+            </h1>
+
+            <p>
+                Welcome to AI StudyMate – your intelligent learning
+                companion. Learn, practice, and improve your knowledge
+                with the power of Artificial Intelligence.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Get Started →
+            </a>
+
+            <a href="{{ url_for('login') }}" class="nav-btn">
+                Student Login
+            </a>
+
+        </div>
+
+        <div class="hero-card">
+            <div class="brain">🧠</div>
+            <h2>AI-Powered Learning</h2>
+            <p>Smart learning starts here!</p>
+            <div class="progress">
+                <div></div>
+            </div>
+            <small>Your learning journey begins today ✨</small>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span class="tag">WHAT WE OFFER</span>
+            <h2>Explore Your Learning Tools</h2>
+            <p>Everything you need to make learning easier and smarter.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Study Assistant</h3>
+                <p>Get intelligent answers and explanations for your study questions.</p>
+                <a href="#">Explore →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Smart Notes</h3>
+                <p>Organize your study materials and create useful learning notes.</p>
+                <a href="#">Explore →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Quiz Generator</h3>
+                <p>Practice your knowledge with AI-assisted quizzes.</p>
+                <a href="#">Explore →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Performance Analytics</h3>
+                <p>Understand your learning progress through performance insights.</p>
+                <a href="#">Explore →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="about">
+        <h3>✦ AI StudyMate</h3>
+        <p>Your intelligent learning companion.</p>
+        <small>© 2026 AI StudyMate. Learn smarter, grow better.</small>
+    </footer>
+
+</body>
+</html>

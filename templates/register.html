@@ -1,0 +1,108 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StudyMate - Register</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #100d20;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .register-box {
+            width: 90%;
+            max-width: 420px;
+            padding: 35px;
+            background: #211b38;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0005;
+        }
+
+        h2 {
+            text-align: center;
+            color: #c7a5ff;
+        }
+
+        p {
+            text-align: center;
+            color: #bbb;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #554574;
+            border-radius: 8px;
+            background: #171329;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #9b70ed;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8052d6;
+        }
+
+        a {
+            color: #c7a5ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>AI StudyMate</h2>
+        <p>Create your student account</p>
+        {% if message %}
+    <p style="color: #7CFC98; text-align: center;">
+        {{ message }}
+    </p>
+{% endif %}
+
+        <form method="POST" action="/register">
+            <input type="text" name="name"
+                   placeholder="Full Name" required>
+
+            <input type="email" name="email"
+                   placeholder="Email Address" required>
+
+            <input type="password" name="password"
+                   placeholder="Password" required>
+
+            <input type="password" name="confirm_password"
+                   placeholder="Confirm Password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="/login">Login</a>
+        </p>
+    </div>
+
+</body>
+</html>

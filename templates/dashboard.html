@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StudyMate | Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100d20;
+            color: white;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #1b1630;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            color: #c7a5ff;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .nav a {
+            display: block;
+            color: #c5bdd8;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+        }
+
+        .nav a:hover, .nav .active {
+            background: #392858;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            color: #c7a5ff;
+        }
+
+        .logout {
+            background: #8d63d9;
+            padding: 11px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #42266d, #261c46);
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #d4c8ed;
+        }
+
+        .section-title {
+            margin: 25px 0 18px;
+            color: #d8c5ff;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #211b38;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #35294e;
+        }
+
+        .card h3 {
+            color: #c7a5ff;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #bbb2cd;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            background: #403654;
+            height: 9px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            background: #a77bea;
+            width: 0%;
+            height: 9px;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: #817893;
+            margin-top: 45px;
+            padding: 20px;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">✦ AI StudyMate</div>
+
+        <nav class="nav">
+            <a href="/dashboard" class="active">🏠 Dashboard</a>
+            <a href="#courses">📚 My Courses</a>
+            <a href="#assistant">🤖 AI Assistant</a>
+            <a href="#quiz">📝 Quiz & Tests</a>
+            <a href="#recommendations">💡 Recommendations</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Student Dashboard</h2>
+            <a href="{{ url_for('logout') }}" class="logout">
+                Logout ↗
+            </a>
+        </div>
+
+        <section class="welcome">
+            <h1>Welcome back, {{ student_name }}! 👋</h1>
+            <p>Continue your learning journey with AI StudyMate.</p>
+        </section>
+
+        <h2 class="section-title">Your Learning Overview</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>My Courses</h3>
+                <p>Access and manage your learning courses.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Learning Progress</h3>
+                <p>Your progress will appear here.</p>
+                <div class="progress">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">📝</div>
+                <h3>Quiz & Assessment</h3>
+                <p>Practice questions and test your knowledge.</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Explore Learning</h2>
+
+        <section class="cards">
+
+            <div class="card" id="assistant">
+                <div class="icon">🤖</div>
+                <h3>AI Study Assistant</h3>
+                <p>Get AI-powered help with your studies.</p>
+            </div>
+
+            <div class="card" id="recommendations">
+                <div class="icon">💡</div>
+                <h3>Study Recommendations</h3>
+                <p>Discover personalized learning suggestions.</p>
+            </div>
+
+            <div class="card" id="courses">
+                <div class="icon">🎯</div>
+                <h3>Learning Goals</h3>
+                <p>Stay focused and achieve your study goals.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 AI StudyMate | Learn Smarter with AI
+        </footer>
+
+    </main>
+
+</body>
+</html>

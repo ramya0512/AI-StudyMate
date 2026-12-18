@@ -1,0 +1,16 @@
+# Virtual Environment
+venv/
+linux_venv/
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Local Database
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
