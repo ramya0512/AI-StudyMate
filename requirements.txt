@@ -6,6 +6,4 @@ numpy
 scikit-learn
 python-dotenv
 google-genai
-pypdf
-python-docx
-
+gunicorn
