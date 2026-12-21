@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Materials | AI StudyMate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #292344;
+        }
+
+        .header {
+            background: #7353ba;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header h2 {
+            font-size: 24px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 18px;
+            color: #7353ba;
+        }
+
+        .upload-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #7353ba;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .file-note {
+            font-size: 13px;
+            color: #777;
+        }
+
+        button, .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .primary {
+            background: #7353ba;
+            color: white;
+        }
+
+        .secondary {
+            background: #eee8ff;
+            color: #6345a3;
+        }
+
+        .danger {
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        .ai {
+            background: #e5f5ed;
+            color: #218653;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .material {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 18px;
+            background: #fff;
+        }
+
+        .file-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .material h4 {
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .material p {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #eee8ff;
+            color: #7353ba;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .flash {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: #eee8ff;
+            color: #6345a3;
+        }
+
+        .flash.success {
+            background: #e5f5ed;
+            color: #218653;
+        }
+
+        .flash.error {
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        .flash.info {
+            background: #e7f1ff;
+            color: #245b9c;
+        }
+
+        .recent-list {
+            list-style: none;
+        }
+
+        .recent-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-list li:last-child {
+            border-bottom: none;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 650px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <h2>📚 AI StudyMate</h2>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('subjects') }}">Subjects</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>📖 Study Materials</h1>
+
+        <p>
+            Subject: <strong>{{ subject['subject_name'] }}</strong>
+        </p>
+
+        <p>
+            Upload, manage and access your learning resources.
+        </p>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- UPLOAD MATERIAL -->
+
+    <section class="card">
+
+        <h3>⬆️ Upload Study Material</h3>
+
+        <form
+            class="upload-form"
+            action="{{ url_for('upload_material', subject_id=subject['id']) }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Enter material title"
+                maxlength="200"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Enter material description (optional)"
+            ></textarea>
+
+            <input
+                type="file"
+                name="material_file"
+                accept=".pdf,.doc,.docx"
+                required
+            >
+
+            <p class="file-note">
+                Supported formats: PDF, DOC, DOCX.
+                Maximum file size: 20 MB.
+            </p>
+
+            <button type="submit" class="primary">
+                Upload Material
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- RECENTLY UPLOADED -->
+
+    <section class="card">
+
+        <h3>🕒 Recently Uploaded</h3>
+
+        {% if recent_materials %}
+
+            <ul class="recent-list">
+
+                {% for material in recent_materials %}
+
+                    <li>
+
+                        <strong>
+                            {{ material['title'] }}
+                        </strong>
+
+                        <p class="file-note">
+                            {{ material['original_filename'] }}
+                        </p>
+
+                        <p class="file-note">
+                            Uploaded:
+                            {{ material['uploaded_at'] }}
+                        </p>
+
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <div class="empty">
+                No recent materials available.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <section class="card">
+
+        <h3>🔍 Search and Filter Materials</h3>
+
+        <form
+            method="GET"
+            action="{{ url_for('study_materials', subject_id=subject['id']) }}"
+            class="search-form"
+        >
+
+            <input
+                type="search"
+                name="search"
+                placeholder="Search by title or filename..."
+                value="{{ search }}"
+            >
+
+            <select name="file_type">
+
+                <option value="">All File Types</option>
+
+                <option value="pdf"
+                    {% if file_type == 'pdf' %}selected{% endif %}>
+                    PDF
+                </option>
+
+                <option value="doc"
+                    {% if file_type == 'doc' %}selected{% endif %}>
+                    DOC
+                </option>
+
+                <option value="docx"
+                    {% if file_type == 'docx' %}selected{% endif %}>
+                    DOCX
+                </option>
+
+            </select>
+
+            <button type="submit" class="primary">
+                Search
+            </button>
+
+        </form>
+
+
+        <!-- MATERIAL LIST -->
+
+        <div class="section-heading">
+
+            <h3>📂 All Study Materials</h3>
+
+            <p class="file-note">
+                Total results: {{ materials|length }}
+            </p>
+
+        </div>
+
+
+        {% if materials %}
+
+            <div class="materials-grid">
+
+                {% for material in materials %}
+
+                    <article class="material">
+
+                        <div class="file-icon">
+
+                            {% if material['original_filename'].lower().endswith('.pdf') %}
+                                📕
+                            {% elif material['original_filename'].lower().endswith('.docx') %}
+                                📘
+                            {% else %}
+                                📄
+                            {% endif %}
+
+                        </div>
+
+                        <span class="badge">
+
+                            {{ material['original_filename'].rsplit('.', 1)[-1].upper() }}
+
+                        </span>
+
+                        <h4>
+                            {{ material['title'] }}
+                        </h4>
+
+                        <p>
+                            {{ material['original_filename'] }}
+                        </p>
+
+                        <p>
+                            {{ material['description'] or 'No description provided.' }}
+                        </p>
+
+                        <p>
+                            Uploaded:
+                            {{ material['uploaded_at'] }}
+                        </p>
+
+
+                        <div class="actions">
+
+                            {% if material['original_filename'].lower().endswith('.pdf') %}
+
+                                <a
+                                    href="{{ url_for('view_material', material_id=material['id']) }}"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="btn secondary"
+                                >
+                                    👁 Preview
+                                </a>
+
+                            {% endif %}
+
+
+                            <a
+                                href="{{ url_for('download_material', material_id=material['id']) }}"
+                                class="btn primary"
+                            >
+                                ⬇ Download
+                            </a>
+
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('delete_material', material_id=material['id']) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this material?');"
+                            >
+
+                                <button type="submit" class="danger">
+                                    🗑 Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- FUTURE AI FEATURES -->
+
+                        <div class="actions">
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('generate_ai_summary', material_id=material['id']) }}"
+                            >
+
+                                <button type="submit" class="ai">
+                                    ✨ AI Summary
+                                </button>
+
+                            </form>
+
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('generate_ai_quiz', material_id=material['id']) }}"
+                            >
+
+                                <button type="submit" class="ai">
+                                    🧠 Generate Quiz
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+
+                <h3>No study materials found.</h3>
+
+                <p>
+                    Upload your first PDF, DOC or DOCX file!
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <a
+        href="{{ url_for('subject_topics', subject_id=subject['id']) }}"
+        class="btn secondary"
+    >
+        ← Back to Subject Topics
+    </a>
+
+</div>
+
+</body>
+</html>

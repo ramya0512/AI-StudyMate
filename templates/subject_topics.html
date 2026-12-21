@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StudyMate | Syllabus Topics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100d20;
+            color: white;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            color: #c7a5ff;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            color: #c7a5ff;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #bbb2cd;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .card, .topic {
+            background: #211b38;
+            padding: 22px;
+            border: 1px solid #49366b;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            background: #100d20;
+            border: 1px solid #49366b;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background: #8d63d9;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 4px 3px 4px 0;
+        }
+
+        button:hover {
+            background: #a77bea;
+        }
+
+        .delete-btn {
+            background: #a94359;
+        }
+
+        .delete-btn:hover {
+            background: #c45169;
+        }
+
+        .complete-btn {
+            background: #287c5b;
+        }
+
+        .complete-btn:hover {
+            background: #359d72;
+        }
+
+        .topic h3 {
+            color: #d8c5ff;
+            margin-bottom: 12px;
+        }
+
+        .topic p {
+            color: #bbb2cd;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .pending {
+            background: #49366b;
+            color: #e3caff;
+        }
+
+        .in-progress {
+            background: #66501d;
+            color: #ffe3a1;
+        }
+
+        .completed {
+            background: #205c45;
+            color: #a5f0cb;
+        }
+
+        .message {
+            background: #392858;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #e3caff;
+        }
+
+        .progress-card {
+            background: #211b38;
+            border: 1px solid #49366b;
+            padding: 22px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: #d8c5ff;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 13px;
+            background: #100d20;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8d63d9, #c7a5ff);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #100d20;
+            border: 1px solid #49366b;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .stat-box span {
+            color: #bbb2cd;
+            font-size: 12px;
+        }
+
+        .edit-box {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #49366b;
+        }
+
+        .status-form {
+            margin-top: 12px;
+        }
+
+        .status-form label {
+            display: block;
+            color: #d8c5ff;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        details summary {
+            color: #c7a5ff;
+            cursor: pointer;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #bbb2cd;
+            padding: 20px 0;
+        }
+
+        .materials-link {
+            display: inline-block;
+            color: #c7a5ff;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .materials-link:hover {
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-info {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('subjects') }}" class="back">
+        ← Back to My Subjects
+    </a>
+
+    <h1>📚 {{ subject['subject_name'] }}</h1>
+
+    <p class="subtitle">
+        Manage your syllabus topics and track your learning progress.
+    </p>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Study Materials -->
+
+    <a
+        href="{{ url_for('study_materials', subject_id=subject['id']) }}"
+        class="materials-link"
+    >
+        📚 Manage Study Materials →
+    </a>
+
+    <!-- Add Topic -->
+
+    <div class="card">
+
+        <h2>➕ Add Syllabus Topic</h2>
+
+        <form
+            action="{{ url_for('add_topic', subject_id=subject['id']) }}"
+            method="POST"
+        >
+
+            <input
+                type="text"
+                name="topic_name"
+                placeholder="Enter topic name"
+                maxlength="200"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Enter topic description"
+            ></textarea>
+
+            <button type="submit">
+                Add Topic
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Learning Progress -->
+
+    <h2>📊 Learning Progress</h2>
+
+    <div class="progress-card">
+
+        <div class="progress-info">
+
+            <span>
+                Completed: {{ completed_topics }} / {{ total_topics }}
+            </span>
+
+            <strong>
+                {{ progress }}%
+            </strong>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width: {{ progress|default(0) }}%;"
+            ></div>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-box">
+
+                <strong style="color:#c7a5ff;">
+                    {{ not_started_topics }}
+                </strong>
+
+                <span>Pending</span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <strong style="color:#ffe3a1;">
+                    {{ in_progress_topics }}
+                </strong>
+
+                <span>In Progress</span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <strong style="color:#a5f0cb;">
+                    {{ completed_topics }}
+                </strong>
+
+                <span>Completed</span>
+
+            </div>
+
+        </div>
+
+        <p style="color:#bbb2cd; margin-top:18px; font-size:13px;">
+
+            {% if total_topics == 0 %}
+
+                Add topics to start tracking your progress.
+
+            {% elif progress == 100 %}
+
+                Congratulations! You completed all topics! 🎉
+
+            {% elif in_progress_topics > 0 %}
+
+                Great! Keep working on your topics. 💪
+
+            {% else %}
+
+                Keep learning! You are making progress.
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+    <!-- Topic List -->
+
+    <h2>📖 Syllabus Topic List</h2>
+
+    <p style="color:#bbb2cd; margin-bottom:20px;">
+        Total Topics: {{ total_topics }}
+    </p>
+
+    {% for topic in topics %}
+
+        <div class="topic">
+
+            <h3>{{ topic['topic_name'] }}</h3>
+
+            <p>
+                {{ topic['description'] or 'No description added.' }}
+            </p>
+
+            <!-- Current Status -->
+
+            {% set current_status = (topic['status'] or 'Pending')|trim %}
+
+            {% if current_status == 'Completed' %}
+
+                <span class="status completed">
+                    ✓ Completed
+                </span>
+
+            {% elif current_status == 'In Progress' %}
+
+                <span class="status in-progress">
+                    ◉ In Progress
+                </span>
+
+            {% else %}
+
+                <span class="status pending">
+                    ● Pending
+                </span>
+
+            {% endif %}
+
+            <!-- Update Topic Status -->
+
+            <form
+                action="{{ url_for(
+                    'update_topic_status',
+                    subject_id=subject['id'],
+                    topic_id=topic['id']
+                ) }}"
+                method="POST"
+                class="status-form"
+            >
+
+                <label>
+                    Update Learning Status
+                </label>
+
+                <select name="status" required>
+
+                    <option
+                        value="Pending"
+                        {% if current_status in ['Pending', 'Not Started'] %}
+                            selected
+                        {% endif %}
+                    >
+                        Pending
+                    </option>
+
+                    <option
+                        value="In Progress"
+                        {% if current_status == 'In Progress' %}
+                            selected
+                        {% endif %}
+                    >
+                        In Progress
+                    </option>
+
+                    <option
+                        value="Completed"
+                        {% if current_status == 'Completed' %}
+                            selected
+                        {% endif %}
+                    >
+                        Completed
+                    </option>
+
+                </select>
+
+                <button type="submit" class="complete-btn">
+                    Update Progress
+                </button>
+
+            </form>
+
+            <!-- Edit Topic -->
+
+            <div class="edit-box">
+
+                <details>
+
+                    <summary>✏️ Edit Topic</summary>
+
+                    <form
+                        action="{{ url_for(
+                            'edit_topic',
+                            subject_id=subject['id'],
+                            topic_id=topic['id']
+                        ) }}"
+                        method="POST"
+                    >
+
+                        <input
+                            type="text"
+                            name="topic_name"
+                            value="{{ topic['topic_name'] }}"
+                            maxlength="200"
+                            required
+                        >
+
+                        <textarea
+                            name="description"
+                        >{{ topic['description'] or '' }}</textarea>
+
+                        <button type="submit">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </details>
+
+            </div>
+
+            <!-- Delete Topic -->
+
+            <form
+                action="{{ url_for(
+                    'delete_topic',
+                    subject_id=subject['id'],
+                    topic_id=topic['id']
+                ) }}"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this topic?');"
+            >
+
+                <button type="submit" class="delete-btn">
+                    🗑 Delete Topic
+                </button>
+
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty">
+            No syllabus topics added yet.
+            Start by adding your first topic!
+        </p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

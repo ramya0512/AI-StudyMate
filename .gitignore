@@ -1,16 +1,18 @@
-# Virtual Environment
-venv/
-linux_venv/
-.env
-
-# Python Cache
-__pycache__/
-*.pyc
-
-# Local Database
+# Database
 *.db
+*.sqlite
 *.sqlite3
 
-# IDE
-.vscode/
-.idea/
+# Virtual environments
+venv/
+linux_venv/
+.venv/
+
+# User uploads
+instance/
+static/uploads/
+
+# Environment
+.env
+__pycache__/
+*.pyc

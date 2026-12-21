@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI StudyMate | AI Quiz</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f1ff;
+    color: #292342;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #7652c8;
+    margin-bottom: 10px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #d8cafa;
+    font-size: 15px;
+}
+
+button {
+    background: #7652c8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+button:hover {
+    background: #5c3da9;
+}
+
+.option {
+    display: block;
+    background: #f6f3ff;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.hidden {
+    display: none;
+}
+
+#result {
+    text-align: center;
+}
+
+.score {
+    font-size: 32px;
+    color: #7652c8;
+    margin: 20px;
+}
+
+.progress {
+    color: #7652c8;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>AI StudyMate</h1>
+    <p>Smart Quiz & Knowledge Assessment</p>
+</header>
+
+<div class="card" id="setup">
+
+    <h2>Create Your Quiz</h2>
+
+    <label>Select Subject</label>
+    <select id="subject">
+        <option value="Probability and Number Theory">Probability and Number Theory</option>
+        <option value="Theory of Computation">Theory of Computation</option>
+        <option value="Web Technologies">Web Technologies</option>
+        <option value="Operating Systems">Operating Systems</option>
+        <option value="Computer Networks">Computer Networks</option>
+    </select>
+
+    <label>Select Difficulty</label>
+    <select id="difficulty">
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
+
+    <button onclick="startQuiz()">Start Quiz</button>
+
+</div>
+
+<div class="card hidden" id="quiz">
+
+    <div class="progress" id="progress"></div>
+
+    <div id="questions"></div>
+
+    <button onclick="submitQuiz()">Submit Answers</button>
+
+</div>
+
+<div class="card hidden" id="result">
+
+    <h2>Quiz Completed!</h2>
+
+    <div class="score" id="score"></div>
+
+    <p id="feedback"></p>
+
+    <button onclick="location.reload()">Try Again</button>
+
+</div>
+
+</div>
+
+<script>
+
+const questionBank = {
+
+"Probability and Number Theory": [
+{
+q: "What is the probability of getting a head when tossing a fair coin?",
+options: ["1/4", "1/2", "1/3", "1"],
+answer: 1
+},
+{
+q: "Which of the following is a prime number?",
+options: ["9", "15", "17", "21"],
+answer: 2
+},
+{
+q: "What is the GCD of 12 and 18?",
+options: ["2", "3", "6", "9"],
+answer: 2
+}
+],
+
+"Theory of Computation": [
+{
+q: "What does DFA stand for?",
+options: [
+"Deterministic Finite Automaton",
+"Data Flow Algorithm",
+"Digital Function Array",
+"Direct Finite Analysis"
+],
+answer: 0
+},
+{
+q: "Which machine recognizes regular languages?",
+options: ["PDA", "Finite Automaton", "Turing Machine only", "None"],
+answer: 1
+},
+{
+q: "What is the full form of NFA?",
+options: [
+"Non-Finite Algorithm",
+"Non-deterministic Finite Automaton",
+"New Function Automaton",
+"Number Finite Array"
+],
+answer: 1
+}
+],
+
+"Web Technologies": [
+{
+q: "What does HTML stand for?",
+options: [
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Hyper Tool Markup Language",
+"Home Text Markup Language"
+],
+answer: 0
+},
+{
+q: "Which language is used for styling web pages?",
+options: ["Python", "CSS", "SQL", "C"],
+answer: 1
+},
+{
+q: "Which HTML tag creates a hyperlink?",
+options: ["<link>", "<href>", "<a>", "<url>"],
+answer: 2
+}
+],
+
+"Operating Systems": [
+{
+q: "Which is an example of an operating system?",
+options: ["HTML", "Linux", "MySQL", "CSS"],
+answer: 1
+},
+{
+q: "What is the main function of an OS?",
+options: [
+"Manage computer resources",
+"Create websites",
+"Design images",
+"Write documents"
+],
+answer: 0
+},
+{
+q: "What is a process?",
+options: [
+"A program in execution",
+"A storage device",
+"A programming language",
+"A network cable"
+],
+answer: 0
+}
+],
+
+"Computer Networks": [
+{
+q: "What does LAN stand for?",
+options: [
+"Local Area Network",
+"Large Access Node",
+"Long Area Number",
+"Local Access Name"
+],
+answer: 0
+},
+{
+q: "Which protocol is used for web browsing?",
+options: ["FTP", "HTTP", "SMTP", "POP3"],
+answer: 1
+},
+{
+q: "Which device connects different networks?",
+options: ["Keyboard", "Monitor", "Router", "Mouse"],
+answer: 2
+}
+]
+
+};
+
+let currentQuestions = [];
+
+function startQuiz() {
+
+    const subject = document.getElementById("subject").value;
+
+    currentQuestions = questionBank[subject];
+
+    document.getElementById("setup").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    document.getElementById("progress").innerText =
+        "Total Questions: " + currentQuestions.length;
+
+    let html = "";
+
+    currentQuestions.forEach((question, index) => {
+
+        html += `
+        <div class="question">
+
+            <h3>${index + 1}. ${question.q}</h3>
+
+            ${question.options.map((option, i) => `
+                <label class="option">
+                    <input type="radio" name="q${index}" value="${i}">
+                    ${option}
+                </label>
+            `).join("")}
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("questions").innerHTML = html;
+
+}
+
+function submitQuiz() {
+
+    let score = 0;
+    let unanswered = 0;
+
+    currentQuestions.forEach((question, index) => {
+
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (!selected) {
+            unanswered++;
+            return;
+        }
+
+        if (Number(selected.value) === question.answer) {
+            score++;
+        }
+
+    });
+
+    if (unanswered > 0) {
+        alert("Please answer all questions before submitting.");
+        return;
+    }
+
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("score").innerText =
+        score + " / " + currentQuestions.length;
+
+    let percentage = (score / currentQuestions.length) * 100;
+
+    document.getElementById("feedback").innerText =
+        percentage >= 80
+        ? "Excellent! Keep up your learning!"
+        : percentage >= 50
+        ? "Good effort! Practice more to improve."
+        : "Keep learning! Revise the topics and try again.";
+
+}
+
+</script>
+
+</body>
+</html>

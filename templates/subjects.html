@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StudyMate | My Subjects</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100d20;
+            color: white;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #c7a5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #bbb2cd;
+            margin-bottom: 30px;
+        }
+
+        .back {
+            color: #c7a5ff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .form-card, .subject-card {
+            background: #211b38;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #49366b;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #c7a5ff;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            background: #100d20;
+            border: 1px solid #49366b;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            background: #8d63d9;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #a77bea;
+        }
+
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .subject-card {
+            display: block;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s ease;
+            margin-bottom: 0;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: #a77bea;
+            box-shadow: 0 5px 20px rgba(141, 99, 217, 0.2);
+        }
+
+        .subject-card h3 {
+            color: #d8c5ff;
+            margin-bottom: 12px;
+        }
+
+        .subject-card p {
+            color: #bbb2cd;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #c7a5ff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 12px;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        .card-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .material-link {
+            color: #e0b5ff;
+        }
+
+        .empty {
+            color: #bbb2cd;
+            padding: 20px 0;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #392858;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h1>📚 My Subjects</h1>
+
+    <p class="subtitle">
+        Organize your subjects and manage your learning.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Add New Subject -->
+
+    <div class="form-card">
+
+        <h2>➕ Add New Subject</h2>
+
+        <form action="{{ url_for('add_subject') }}" method="POST">
+
+            <input
+                type="text"
+                name="subject_name"
+                placeholder="Enter subject name"
+                required
+            >
+
+            <input
+                type="text"
+                name="subject_code"
+                placeholder="Enter subject code"
+            >
+
+            <textarea
+                name="description"
+                placeholder="Enter subject description"
+            ></textarea>
+
+            <button type="submit">Add Subject</button>
+
+        </form>
+
+    </div>
+
+    <!-- Subject List -->
+
+    <h2>My Subject List</h2>
+
+    <section class="subjects">
+
+        {% for subject in subjects %}
+
+            <div class="subject-card">
+
+                <h3>📖 {{ subject.subject_name }}</h3>
+
+                <p>
+                    <strong>Code:</strong>
+                    {{ subject.subject_code or 'Not provided' }}
+                </p>
+
+                <p>
+                    {{ subject.description or 'No description added.' }}
+                </p>
+
+                <a
+                    href="{{ url_for('subject_topics', subject_id=subject.id) }}"
+                    class="card-link">
+                    📖 View Syllabus Topics →
+                </a>
+
+                <br>
+
+                <a
+                    href="{{ url_for('study_materials', subject_id=subject.id) }}"
+                    class="card-link material-link">
+                    📚 Manage Study Materials →
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <p class="empty">
+                No subjects added yet. Add your first subject!
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

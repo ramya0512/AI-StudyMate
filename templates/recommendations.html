@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI StudyMate | Recommendations</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #100d20;
+    color: white;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+h1, h2 {
+    color: #e6b8ff;
+}
+
+.subtitle {
+    color: #aaa1bd;
+    margin-top: 8px;
+}
+
+.back-btn, button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .back-btn:hover {
+    background: #a78bfa;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #211b36;
+    border: 1px solid #39304f;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #d8b4fe;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c5bbd6;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+
+.number {
+    font-size: 30px;
+    color: #c4a1ff;
+    font-weight: bold;
+}
+
+.progress-bg {
+    height: 10px;
+    background: #39304f;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6, #e879f9);
+    border-radius: 20px;
+}
+
+.subject-card {
+    margin-bottom: 18px;
+}
+
+.tag {
+    display: inline-block;
+    background: #49316c;
+    color: #e9d5ff;
+    padding: 6px 10px;
+    border-radius: 15px;
+    margin: 7px 4px 0 0;
+    font-size: 12px;
+}
+
+.topic {
+    padding: 9px 12px;
+    background: #302743;
+    border-radius: 8px;
+    margin-top: 8px;
+    color: #ddd1ee;
+    line-height: 1.5;
+}
+
+.ai-box {
+    background: #211b36;
+    border: 1px solid #9560e8;
+    border-radius: 15px;
+    padding: 24px;
+    margin-top: 18px;
+}
+
+.ai-output {
+    white-space: pre-wrap;
+    color: #e0d5ef;
+    line-height: 1.9;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.generate-btn {
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.error {
+    color: #ff9baf;
+    background: #422033;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.empty {
+    color: #bcb4ce;
+    padding: 15px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <div>
+        <h1>💡 Study Recommendations</h1>
+        <p class="subtitle">
+            Welcome {{ student['name'] if student else 'Student' }}!
+            Improve your learning with AI.
+        </p>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Dashboard
+    </a>
+</div>
+
+<h2 class="section-title">📊 Overall Learning Progress</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>📚 Total Topics</h3>
+        <div class="number">{{ total_topics }}</div>
+    </div>
+
+    <div class="card">
+        <h3>✅ Completed</h3>
+        <div class="number">{{ completed_count }}</div>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Pending</h3>
+        <div class="number">{{ pending_count }}</div>
+    </div>
+
+    <div class="card">
+        <h3>📖 In Progress</h3>
+        <div class="number">{{ progress_count }}</div>
+    </div>
+
+</div>
+
+<div class="card" style="margin-top:20px;">
+    <h3>🎯 Overall Syllabus Completion</h3>
+    <div class="number">{{ overall_progress }}%</div>
+
+    <div class="progress-bg">
+        <div class="progress-fill"
+             style="width: {{ overall_progress }}%">
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">📚 Subject-wise Analysis</h2>
+
+{% if subjects %}
+
+    {% for subject in subjects %}
+
+    <div class="card subject-card">
+
+        <h3>📘 {{ subject.name }}</h3>
+
+        <p>
+            Progress: <strong>{{ subject.progress }}%</strong>
+        </p>
+
+        <div class="progress-bg">
+            <div class="progress-fill"
+                 style="width: {{ subject.progress }}%">
+            </div>
+        </div>
+
+        <span class="tag">
+            Total: {{ subject.total }}
+        </span>
+
+        <span class="tag">
+            Completed: {{ subject.completed }}
+        </span>
+
+        <span class="tag">
+            In Progress: {{ subject.in_progress }}
+        </span>
+
+        <span class="tag">
+            Pending: {{ subject.pending }}
+        </span>
+
+        <h4 style="margin-top:20px;color:#c4a1ff;">
+            Next Topics to Study
+        </h4>
+
+        {% for topic in subject.in_progress_topics %}
+            <div class="topic">📖 {{ topic }} (Continue)</div>
+        {% endfor %}
+
+        {% for topic in subject.pending_topics %}
+            <div class="topic">📌 {{ topic }} (Pending)</div>
+        {% endfor %}
+
+        {% if subject.total == 0 %}
+            <p>No topics added yet. Add syllabus topics to get recommendations.</p>
+        {% endif %}
+
+        {% if subject.completed_topics %}
+            <h4 style="margin-top:15px;color:#86efac;">
+                Completed Topics
+            </h4>
+
+            {% for topic in subject.completed_topics %}
+                <div class="topic">✅ {{ topic }}</div>
+            {% endfor %}
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="card empty">
+        No subjects found. Please add subjects and topics first.
+    </div>
+
+{% endif %}
+
+<h2 class="section-title">🎯 Topics to Prioritize</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>📌 Pending Topics</h3>
+
+        {% if all_pending %}
+            {% for item in all_pending %}
+                <div class="topic">
+                    {{ item.subject }} – {{ item.topic }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No pending topics. Great work!</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>📖 In Progress Topics</h3>
+
+        {% if all_progress %}
+            {% for item in all_progress %}
+                <div class="topic">
+                    {{ item.subject }} – {{ item.topic }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No topics currently in progress.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<h2 class="section-title">🤖 Gemini AI Study Recommendations</h2>
+
+<div class="ai-box">
+
+    <h3 style="color:#e6b8ff;">
+        ✨ Personalized Learning Assistant
+    </h3>
+
+    <p class="subtitle" style="margin-top:12px;">
+        Generate personalized study plans based on your
+        actual subject and syllabus progress.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('recommendations') }}">
+
+        <button type="submit" class="generate-btn">
+            ✨ Generate My AI Recommendations
+        </button>
+
+    </form>
+
+    {% if error_message %}
+        <div class="error">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    {% if ai_recommendation %}
+
+        <div class="ai-output">
+            {{ ai_recommendation }}
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<h2 class="section-title">⏰ Daily Study Routine</h2>
+
+<div class="card">
+
+    <h3>📚 Select Your Subject</h3>
+
+    {% if subjects %}
+
+    <select id="routineSubject"
+        style="width:100%;padding:12px;margin-top:12px;
+        background:#302743;color:white;
+        border:1px solid #805ad5;border-radius:8px;">
+
+        {% for subject in subjects %}
+        <option value="{{ subject.id }}">
+            {{ subject.name }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <div class="grid" style="margin-top:20px;">
+
+        <div class="card">
+            <h3>🌅 Morning Session</h3>
+            <p>Learn new topics and understand basic concepts.</p>
+            <span class="tag">1 Hour</span>
+
+            <a href="{{ url_for('subject_topics', subject_id=999999) }}"
+               class="back-btn routine-link"
+               style="display:inline-block;margin-top:15px;">
+                Start Studying →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>☀️ Afternoon Session</h3>
+            <p>Practice questions and continue pending topics.</p>
+            <span class="tag">1 Hour</span>
+
+            <a href="{{ url_for('subject_topics', subject_id=999999) }}"
+               class="back-btn routine-link"
+               style="display:inline-block;margin-top:15px;">
+                Start Practicing →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>🌙 Evening Session</h3>
+            <p>Revise completed topics and review your learning.</p>
+            <span class="tag">1 Hour</span>
+
+            <a href="{{ url_for('subject_topics', subject_id=999999) }}"
+               class="back-btn routine-link"
+               style="display:inline-block;margin-top:15px;">
+                Start Revision →
+            </a>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p class="empty">
+        Please add a subject before starting your study routine.
+    </p>
+
+    {% endif %}
+
+</div>
+
+{% if subjects %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const selector = document.getElementById("routineSubject");
+    const links = document.querySelectorAll(".routine-link");
+
+    const updateLinks = () => {
+
+        const subjectId = selector.value;
+
+        links.forEach(link => {
+            link.href = link.href.replace(
+                "999999",
+                subjectId
+            );
+        });
+    };
+
+    selector.addEventListener("change", updateLinks);
+
+    updateLinks();
+
+});
+</script>
+{% endif %}
+
+
+</div>
+
+<div class="card" style="margin-top:25px;">
+    💡 <strong>Learning Tip:</strong>
+    Consistent learning and regular revision help you
+    improve your academic performance.
+</div>
+
+</div>
+
+</body>
+</html>

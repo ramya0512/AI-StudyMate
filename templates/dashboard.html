@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>AI StudyMate | Student Dashboard</title>
 
     <style>
@@ -19,12 +20,17 @@
             color: white;
         }
 
+        /* SIDEBAR */
+
         .sidebar {
             width: 240px;
             height: 100vh;
             position: fixed;
+            top: 0;
+            left: 0;
             background: #1b1630;
             padding: 30px 20px;
+            overflow-y: auto;
         }
 
         .logo {
@@ -38,20 +44,26 @@
             display: block;
             color: #c5bdd8;
             text-decoration: none;
-            padding: 15px;
+            padding: 14px;
             margin-bottom: 10px;
             border-radius: 9px;
+            transition: 0.3s;
         }
 
-        .nav a:hover, .nav .active {
+        .nav a:hover,
+        .nav .active {
             background: #392858;
             color: white;
         }
+
+        /* MAIN CONTENT */
 
         .main {
             margin-left: 240px;
             padding: 35px;
         }
+
+        /* TOPBAR */
 
         .topbar {
             display: flex;
@@ -65,6 +77,44 @@
             color: #c7a5ff;
         }
 
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .profile-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            background: #211b38;
+            padding: 7px 14px;
+            border-radius: 30px;
+            border: 1px solid #49366b;
+        }
+
+        .profile-pic,
+        .profile-default {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+        }
+
+        .profile-pic {
+            object-fit: cover;
+            border: 2px solid #a77bea;
+        }
+
+        .profile-default {
+            background: #49366b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
         .logout {
             background: #8d63d9;
             padding: 11px 20px;
@@ -72,6 +122,12 @@
             text-decoration: none;
             border-radius: 8px;
         }
+
+        .logout:hover {
+            background: #a77bea;
+        }
+
+        /* WELCOME SECTION */
 
         .welcome {
             background: linear-gradient(120deg, #42266d, #261c46);
@@ -82,20 +138,30 @@
 
         .welcome h1 {
             margin-bottom: 12px;
+            font-size: 28px;
         }
 
         .welcome p {
             color: #d4c8ed;
+            line-height: 1.7;
         }
 
+        /* SECTION TITLE */
+
         .section-title {
-            margin: 25px 0 18px;
+            margin: 30px 0 18px;
             color: #d8c5ff;
+            font-size: 22px;
         }
+
+        /* CARDS */
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
             gap: 20px;
         }
 
@@ -104,42 +170,120 @@
             padding: 25px;
             border-radius: 15px;
             border: 1px solid #35294e;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #a77bea;
+            box-shadow: 0 8px 25px rgba(141, 99, 217, 0.12);
         }
 
         .card h3 {
             color: #c7a5ff;
             margin-bottom: 15px;
+            font-size: 19px;
         }
 
         .card p {
             color: #bbb2cd;
-            line-height: 1.6;
+            line-height: 1.7;
+            font-size: 14px;
         }
 
         .icon {
-            font-size: 30px;
-            margin-bottom: 15px;
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 20px;
+            background: #8d63d9;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .card-link:hover {
+            background: #a77bea;
+        }
+
+        /* LEARNING PROGRESS */
+
+        .progress-percentage {
+            color: #c7a5ff;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
         }
 
         .progress {
             background: #403654;
-            height: 9px;
+            height: 10px;
             border-radius: 10px;
             margin-top: 15px;
+            overflow: hidden;
         }
 
         .progress-fill {
-            background: #a77bea;
-            width: 0%;
-            height: 9px;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #8d63d9,
+                #c7a5ff
+            );
             border-radius: 10px;
+            transition: width 0.5s ease;
         }
+
+        .progress-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #bbb2cd;
+        }
+
+        /* EXPLORE LEARNING */
+
+        .explore-card {
+            background: linear-gradient(
+                135deg,
+                #292044,
+                #211b38
+            );
+        }
+
+        .explore-card:hover {
+            border-color: #c7a5ff;
+        }
+
+        /* FOOTER */
 
         footer {
             text-align: center;
             color: #817893;
-            margin-top: 45px;
+            margin-top: 50px;
             padding: 20px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 25px;
+            }
         }
 
         @media(max-width: 700px) {
@@ -147,15 +291,24 @@
                 position: relative;
                 width: 100%;
                 height: auto;
+                padding: 20px;
             }
 
             .logo {
-                margin-bottom: 15px;
+                margin-bottom: 20px;
+            }
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
             }
 
             .nav a {
                 display: inline-block;
                 padding: 10px;
+                margin-bottom: 5px;
+                font-size: 13px;
             }
 
             .main {
@@ -166,91 +319,342 @@
             .topbar {
                 flex-wrap: wrap;
             }
+
+            .topbar-right {
+                flex-wrap: wrap;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- SIDEBAR -->
+
     <aside class="sidebar">
-        <div class="logo">✦ AI StudyMate</div>
+
+        <div class="logo">
+            ✦ AI StudyMate
+        </div>
 
         <nav class="nav">
-            <a href="/dashboard" class="active">🏠 Dashboard</a>
-            <a href="#courses">📚 My Courses</a>
-            <a href="#assistant">🤖 AI Assistant</a>
-            <a href="#quiz">📝 Quiz & Tests</a>
-            <a href="#recommendations">💡 Recommendations</a>
+
+            <a href="{{ url_for('dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                👤 My Profile
+            </a>
+
+            <a href="#courses">
+                📚 My Courses
+            </a>
+
+            <a href="{{ url_for('subjects') }}">
+                📖 My Subjects
+            </a>
+
+            <a href="{{ url_for('subjects') }}">
+                📂 AI Study Materials
+            </a>
+
+            <a href="{{ url_for('ai_study_assistant') }}">
+                🤖 AI Study Assistant
+            </a>
+
+            <a href="{{ url_for('ai_quiz') }}">
+                📝 Quiz & Assessment
+            </a>
+
+            <a href="{{ url_for('recommendations') }}">
+                💡 Study Recommendations
+            </a>
+
+            <a href="{{ url_for('learning_goals') }}">
+                🎯 Learning Goals
+            </a>
+
         </nav>
+
     </aside>
+
+
+    <!-- MAIN CONTENT -->
 
     <main class="main">
 
+        <!-- TOPBAR -->
+
         <div class="topbar">
+
             <h2>Student Dashboard</h2>
-            <a href="{{ url_for('logout') }}" class="logout">
-                Logout ↗
-            </a>
+
+            <div class="topbar-right">
+
+                <a href="{{ url_for('profile') }}"
+                   class="profile-link">
+
+                    {% if profile_picture %}
+
+                        <img
+                            src="{{ url_for('static', filename=profile_picture) }}"
+                            class="profile-pic"
+                            alt="Student Profile">
+
+                    {% else %}
+
+                        <div class="profile-default">
+                            👤
+                        </div>
+
+                    {% endif %}
+
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout">
+                    Logout ↗
+                </a>
+
+            </div>
+
         </div>
 
+
+        <!-- WELCOME SECTION -->
+
         <section class="welcome">
-            <h1>Welcome back, {{ student_name }}! 👋</h1>
-            <p>Continue your learning journey with AI StudyMate.</p>
-        </section>
 
-        <h2 class="section-title">Your Learning Overview</h2>
+            <h1>
+                Welcome back, {{ student_name }}! 👋
+            </h1>
 
-        <section class="cards">
-
-            <div class="card">
-                <div class="icon">📚</div>
-                <h3>My Courses</h3>
-                <p>Access and manage your learning courses.</p>
-            </div>
-
-            <div class="card">
-                <div class="icon">📊</div>
-                <h3>Learning Progress</h3>
-                <p>Your progress will appear here.</p>
-                <div class="progress">
-                    <div class="progress-fill"></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="icon">📝</div>
-                <h3>Quiz & Assessment</h3>
-                <p>Practice questions and test your knowledge.</p>
-            </div>
+            <p>
+                Continue your learning journey with AI StudyMate.
+                Learn smarter, track your progress and achieve your goals
+                with the power of Artificial Intelligence.
+            </p>
 
         </section>
 
-        <h2 class="section-title">Explore Learning</h2>
+
+        <!-- LEARNING OVERVIEW -->
+
+        <h2 class="section-title">
+            📊 Your Learning Overview
+        </h2>
 
         <section class="cards">
 
-            <div class="card" id="assistant">
-                <div class="icon">🤖</div>
-                <h3>AI Study Assistant</h3>
-                <p>Get AI-powered help with your studies.</p>
-            </div>
 
-            <div class="card" id="recommendations">
-                <div class="icon">💡</div>
-                <h3>Study Recommendations</h3>
-                <p>Discover personalized learning suggestions.</p>
-            </div>
+            <!-- MY COURSES -->
 
             <div class="card" id="courses">
-                <div class="icon">🎯</div>
-                <h3>Learning Goals</h3>
-                <p>Stay focused and achieve your study goals.</p>
+
+                <div class="icon">📚</div>
+
+                <h3>My Courses</h3>
+
+                <p>
+                    Access your subjects and manage your
+                    learning courses in one place.
+                </p>
+
+                <a href="{{ url_for('subjects') }}"
+                   class="card-link">
+                    View Courses →
+                </a>
+
+            </div>
+
+
+            <!-- LEARNING PROGRESS -->
+
+            <div class="card">
+
+                <div class="icon">📊</div>
+
+                <h3>Learning Progress</h3>
+
+                <p>
+                    Track your completed syllabus topics
+                    and monitor your learning progress.
+                </p>
+
+                {% set progress_value = [0, [progress|default(0)|int, 100]|min]|max %}
+
+                <div class="progress-percentage">
+                    {{ progress_value }}%
+                </div>
+
+                <div class="progress">
+
+                    <div class="progress-fill"
+                         style="width: {{ progress_value }}%;">
+                    </div>
+
+                </div>
+
+                <div class="progress-details">
+
+                    <span>
+                        {{ completed_topics|default(0) }} Completed
+                    </span>
+
+                    <span>
+                        {{ total_topics|default(0) }} Total
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUIZ AND ASSESSMENT -->
+
+            <div class="card" id="quiz">
+
+                <div class="icon">📝</div>
+
+                <h3>Quiz & Assessment</h3>
+
+                <p>
+                    Test your knowledge, practice questions
+                    and evaluate your subject understanding.
+                </p>
+
+                <a href="{{ url_for('ai_quiz') }}"
+                   class="card-link">
+                    Start Quiz →
+                </a>
+
+            </div>
+
+
+            <!-- AI STUDY MATERIALS -->
+
+            <div class="card">
+
+                <div class="icon">📂</div>
+
+                <h3>AI Study Materials</h3>
+
+                <p>
+                    Access, preview, upload and manage
+                    your PDF, DOC and DOCX study materials.
+                </p>
+
+                <a href="{{ url_for('subjects') }}"
+                   class="card-link">
+                    Manage Materials →
+                </a>
+
             </div>
 
         </section>
 
+
+        <!-- EXPLORE LEARNING -->
+
+        <h2 class="section-title">
+            ✨ Explore Learning
+        </h2>
+
+        <section class="cards">
+
+
+            <!-- AI STUDY ASSISTANT -->
+
+            <div class="card explore-card">
+
+                <div class="icon">🤖</div>
+
+                <h3>AI Study Assistant</h3>
+
+                <p>
+                    Get AI-powered explanations, clear your doubts,
+                    understand difficult concepts and improve
+                    your learning experience.
+                </p>
+
+                <a href="{{ url_for('ai_study_assistant') }}"
+                   class="card-link">
+                    Start Learning →
+                </a>
+
+            </div>
+
+
+            <!-- STUDY RECOMMENDATIONS -->
+
+            <div class="card explore-card"
+                 id="recommendations">
+
+                <div class="icon">💡</div>
+
+                <h3>Study Recommendations</h3>
+
+                <p>
+                    Discover personalized study suggestions
+                    based on your learning progress and
+                    subject performance.
+                </p>
+
+                <a href="{{ url_for('recommendations') }}"
+                   class="card-link">
+                    View Recommendations →
+                </a>
+
+            </div>
+
+
+            <!-- LEARNING GOALS -->
+
+            <div class="card explore-card"
+                 id="goals">
+
+                <div class="icon">🎯</div>
+
+                <h3>Learning Goals</h3>
+
+                <p>
+                    Set your daily and weekly study goals,
+                    monitor your achievements and stay
+                    motivated throughout your learning journey.
+                </p>
+
+                <a href="{{ url_for('learning_goals') }}"
+                   class="card-link">
+                    Manage Goals →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
         <footer>
-            © 2026 AI StudyMate | Learn Smarter with AI
+
+            © 2026 AI StudyMate |
+            Learn Smarter with Artificial Intelligence ✨
+
         </footer>
 
     </main>

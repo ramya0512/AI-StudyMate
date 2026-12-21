@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Goals | AI StudyMate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #100b20;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #30204f;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #d8b4fe;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #c4b5fd;
+        }
+
+        .back {
+            display: inline-block;
+            color: #d8b4fe;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .section-title {
+            margin: 25px 0 15px;
+            color: #d8b4fe;
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .goal-card {
+            background: #211a35;
+            border: 1px solid #49346d;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .goal-card h3 {
+            color: #d8b4fe;
+            margin-bottom: 12px;
+        }
+
+        .goal-card p {
+            color: #c4b5fd;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .goal-form {
+            background: #211a35;
+            border: 1px solid #49346d;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #57417c;
+            border-radius: 7px;
+            background: #171126;
+            color: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #9b6bea;
+        }
+
+        label {
+            color: #d8b4fe;
+        }
+
+        button {
+            background: #9b6bea;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #8050cf;
+        }
+
+        .progress-box {
+            background: #211a35;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid #49346d;
+        }
+
+        .progress-bar {
+            background: #49346d;
+            height: 14px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #9b6bea, #d8b4fe);
+            height: 14px;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 7px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #153c2c;
+            color: #86efac;
+            border: 1px solid #22c55e;
+        }
+
+        .error {
+            background: #451b29;
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+        }
+
+        .goal-list {
+            margin-top: 25px;
+        }
+
+        .goal-item {
+            background: #211a35;
+            border: 1px solid #49346d;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .goal-item h3 {
+            color: #d8b4fe;
+            margin-bottom: 12px;
+        }
+
+        .goal-item p {
+            color: #c4b5fd;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-size: 13px;
+            background: #49346d;
+            color: #e9d5ff;
+        }
+
+        .completed-status {
+            background: #14532d;
+            color: #86efac;
+        }
+
+        .complete-btn {
+            margin-top: 12px;
+            background: #8050cf;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #c4b5fd;
+            background: #211a35;
+            border-radius: 12px;
+        }
+
+        .required {
+            color: #fca5a5;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .goal-form {
+                padding: 18px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- BACK TO DASHBOARD -->
+    <a href="{{ url_for('dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🎯 My Learning Goals</h1>
+        <p>
+            Set your goals, stay focused and track your
+            learning journey with AI StudyMate.
+        </p>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message
+                    {% if category == 'success' %}
+                        success
+                    {% else %}
+                        error
+                    {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- GOAL OVERVIEW -->
+    <h2 class="section-title">📊 Goal Overview</h2>
+
+    <div class="goal-grid">
+
+        <div class="goal-card">
+            <h3>🎯 Total Goals</h3>
+            <p class="stat-number">{{ total_goals }}</p>
+            <p>Track all your learning goals.</p>
+        </div>
+
+        <div class="goal-card">
+            <h3>✅ Completed Goals</h3>
+            <p class="stat-number">{{ completed_goals }}</p>
+            <p>Celebrate your achievements.</p>
+        </div>
+
+        <div class="goal-card">
+            <h3>⏳ Pending Goals</h3>
+            <p class="stat-number">{{ pending_goals }}</p>
+            <p>Stay focused on your remaining goals.</p>
+        </div>
+
+    </div>
+
+    <!-- CREATE GOAL FORM -->
+    <div class="goal-form">
+
+        <h2 class="section-title">
+            ➕ Create a Learning Goal
+        </h2>
+
+        <form method="POST"
+              action="{{ url_for('learning_goals') }}">
+
+            <label>
+                Goal Title <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="goal_title"
+                placeholder="Example: Complete Python Basics"
+                maxlength="150"
+                required
+            >
+
+            <label>
+                Select Subject <span class="required">*</span>
+            </label>
+
+            <select name="subject" required>
+
+                <option value="">Select Subject</option>
+
+                <option value="Probability and Number Theory">
+                    Probability and Number Theory
+                </option>
+
+                <option value="Theory of Computation">
+                    Theory of Computation
+                </option>
+
+                <option value="Web Technologies">
+                    Web Technologies
+                </option>
+
+                <option value="Operating Systems">
+                    Operating Systems
+                </option>
+
+                <option value="Computer Networks">
+                    Computer Networks
+                </option>
+
+            </select>
+
+            <label>
+                Target Date <span class="required">*</span>
+            </label>
+
+            <input
+                type="date"
+                name="target_date"
+                min="{{ today }}"
+                required
+            >
+
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                rows="4"
+                maxlength="1000"
+                placeholder="Describe your learning goal..."
+            ></textarea>
+
+            <button type="submit">
+                ➕ Create Goal
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- LEARNING PROGRESS -->
+    <div class="progress-box">
+
+        <h2 class="section-title">
+            📈 My Learning Progress
+        </h2>
+
+        <p>
+            Goal Completion:
+            <strong>{{ progress }}%</strong>
+        </p>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;">
+            </div>
+
+        </div>
+
+        <p style="margin-top:12px; color:#c4b5fd;">
+            {{ completed_goals }} out of
+            {{ total_goals }} goals completed.
+        </p>
+
+    </div>
+
+    <!-- MY GOALS LIST -->
+    <div class="goal-list">
+
+        <h2 class="section-title">
+            📚 My Goals
+        </h2>
+
+        {% if goals %}
+
+            {% for goal in goals %}
+
+                <div class="goal-item">
+
+                    <h3>🎯 {{ goal['goal_title'] }}</h3>
+
+                    <p>
+                        📖 <strong>Subject:</strong>
+                        {{ goal['subject'] }}
+                    </p>
+
+                    <p>
+                        📅 <strong>Target Date:</strong>
+                        {{ goal['target_date'] }}
+                    </p>
+
+                    <p>
+                        📝 <strong>Description:</strong>
+                        {{ goal['description'] or 'No description provided.' }}
+                    </p>
+
+                    <span class="status
+                        {% if goal['status'] == 'Completed' %}
+                            completed-status
+                        {% endif %}">
+
+                        {% if goal['status'] == 'Completed' %}
+                            ✅ Completed
+                        {% else %}
+                            ⏳ Pending
+                        {% endif %}
+
+                    </span>
+
+                    {% if goal['status'] != 'Completed' %}
+
+                        <form method="POST"
+                              action="{{ url_for('complete_goal', goal_id=goal['id']) }}"
+                              onsubmit="return confirm('Mark this goal as completed?');">
+
+                            <button type="submit" class="complete-btn">
+                                ✔ Mark as Completed
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p>🎉 Congratulations! Goal completed.</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h3>No Learning Goals Yet!</h3>
+                <p>
+                    Create your first learning goal
+                    using the form above.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f0ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #7042a5;
+            text-align: center;
+        }
+
+        p {
+            color: #666;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid #cbb8e8;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        button {
+            background: #8052b5;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #60358e;
+        }
+
+        .answer {
+            background: #f4edff;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✨ AI Study Assistant</h1>
+
+    <p>Ask any academic question and learn with AI.</p>
+
+    <form method="POST">
+
+        <textarea
+            name="question"
+            placeholder="Enter your study question..."
+            required></textarea>
+
+        <button type="submit">Ask AI ✨</button>
+
+    </form>
+
+    {% if answer %}
+    <div class="answer">
+        <h3>AI Answer</h3>
+        {{ answer }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```
